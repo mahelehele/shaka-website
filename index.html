@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MHSK Consulting Capital — Luxury Car Hire &amp; E-Hailing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-950:#080f1c;
+    --navy-900:#0b1626;
+    --navy-800:#101f35;
+    --navy-700:#16283f;
+    --gold-500:#c99a3e;
+    --gold-400:#dfb45c;
+    --gold-300:#e8c170;
+    --off-white:#f2efe8;
+    --white:#ffffff;
+    --ink-mute:#8ea0b8;
+    --line:rgba(201,154,62,0.25);
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--off-white);
+    color:var(--navy-900);
+    font-family:'Manrope',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Big Shoulders Display',sans-serif;
+    margin:0;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+    line-height:0.95;
+  }
+  p{margin:0;}
+  a{color:inherit;text-decoration:none;}
+  ul{margin:0;padding:0;list-style:none;}
+  .mono{
+    font-family:'JetBrains Mono',monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 32px;}
+  img{max-width:100%;height:auto;display:block;}
+  .hero-image,
+  .fleet-photo,
+  .gallery-card img{
+    object-fit:contain;
+    object-position:center;
+    background:#0b1626;
+  }
+  .hero-image{height:420px;padding:20px;background:linear-gradient(140deg,#0b1626 0%,#101f35 100%);}
+  .fleet-photo{height:260px;padding:18px;background:linear-gradient(140deg,#0b1626 0%,#101f35 100%);}
+  .gallery-card img{height:240px;padding:16px;background:linear-gradient(140deg,#0b1626 0%,#101f35 100%);}
+  #mobile-menu{
+    display:none;
+    position:fixed;inset:0;
+    z-index:99;
+    background:rgba(8,15,28,0.98);
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:32px;
+    padding:32px;
+  }
+  #mobile-menu a{
+    color:var(--white);
+    font-family:'Big Shoulders Display',sans-serif;
+    font-size:28px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    text-align:center;
+  }
+  .hero{padding:140px 0 80px;}
+  .hero-actions{gap:14px;}
+  .hero-image-wrap{margin-top:30px;}
+  .hero-image{min-height:320px;max-height:520px;border-radius:20px;}
+  .hero-stats{margin-top:68px;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
+  .hero-stats div{padding:18px 20px 0 0;}
+  .hero-stats .num{font-size:34px;}
+  .hero-illustration{max-width:520px;}
+  .fleet-visual{min-height:220px;}
+  .gallery-card img{height:220px;object-fit:contain;padding:14px;background:linear-gradient(140deg,#0b1626 0%,#101f35 100%);}
+  .book-copy, .book-form{padding:82px 30px;}
+  .footer-top{flex-direction:column;align-items:flex-start;}
+  .footer-links{gap:18px;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- route line (signature element) ---------- */
+  #route-svg{
+    position:absolute; top:0; left:0; width:100%; height:100%;
+    pointer-events:none; z-index:1;
+  }
+  #route-path{
+    fill:none;
+    stroke:var(--gold-500);
+    stroke-width:2;
+    stroke-dasharray:6 10;
+    opacity:0.55;
+  }
+  #route-progress{
+    fill:none;
+    stroke:var(--gold-300);
+    stroke-width:2.4;
+    filter:drop-shadow(0 0 6px rgba(232,193,112,0.9));
+  }
+  #route-dot{
+    fill:var(--gold-300);
+    filter:drop-shadow(0 0 8px rgba(232,193,112,1));
+  }
+
+  /* ---------- nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(8,15,28,0.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .navbar{
+    display:flex;align-items:center;justify-content:space-between;
+    max-width:var(--maxw);margin:0 auto;padding:14px 32px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-logo{width:42px;height:42px;flex-shrink:0;}
+  .brand svg{width:34px;height:34px;flex-shrink:0;}
+  .brand-text{color:var(--white);font-family:'Big Shoulders Display';font-weight:800;font-size:22px;letter-spacing:0.03em;}
+  .brand-text span{color:var(--gold-400);}
+  nav.links{display:flex;gap:34px;}
+  nav.links a{
+    color:var(--ink-mute);font-size:13px;font-weight:600;
+    text-transform:uppercase;letter-spacing:0.09em;
+    position:relative;padding:4px 0;transition:color .25s ease;
+  }
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:0;width:0;height:1px;
+    background:var(--gold-400);transition:width .25s ease;
+  }
+  nav.links a:hover{color:var(--white);}
+  nav.links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--gold-500);color:var(--navy-950);
+    font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;
+    padding:10px 20px;border-radius:2px;transition:background .25s ease, transform .2s ease;
+  }
+  .nav-cta:hover{background:var(--gold-300);transform:translateY(-1px);}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:8px;}
+  .burger span{width:24px;height:2px;background:var(--white);display:block;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(120% 90% at 15% 0%, #14243c 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+    padding:168px 0 120px;
+    overflow:hidden;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{position:absolute;inset:0;opacity:0.15;
+    background-image:linear-gradient(var(--gold-500) 1px, transparent 1px), linear-gradient(90deg, var(--gold-500) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(70% 60% at 70% 30%, black, transparent);
+  }
+  .hero-content{position:relative;z-index:2;max-width:640px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    color:var(--gold-300);font-size:12px;font-weight:600;margin-bottom:26px;
+  }
+  .eyebrow .dash{width:34px;height:1px;background:var(--gold-400);}
+  .hero h1{
+    color:var(--white);
+    font-size:clamp(44px,7vw,80px);
+    font-weight:800;
+  }
+  .hero h1 .accent{color:var(--gold-400);}
+  .hero-sub{
+    color:var(--ink-mute);font-size:17px;line-height:1.6;
+    margin:26px 0 40px;max-width:480px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--gold-500);color:var(--navy-950);font-weight:700;
+    font-size:13px;letter-spacing:0.06em;text-transform:uppercase;
+    padding:16px 30px;border-radius:2px;border:1px solid var(--gold-500);
+    transition:all .25s ease;display:inline-block;
+  }
+  .btn-primary:hover{background:transparent;color:var(--gold-300);}
+  .btn-ghost{
+    color:var(--white);font-weight:700;font-size:13px;letter-spacing:0.06em;
+    text-transform:uppercase;padding:16px 30px;border:1px solid rgba(255,255,255,0.25);
+    border-radius:2px;transition:all .25s ease;display:inline-block;
+  }
+  .btn-ghost:hover{border-color:var(--gold-400);color:var(--gold-300);}
+
+  .hero-stats{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:repeat(3,1fr);
+    gap:0;margin-top:88px;
+    border-top:1px solid var(--line);
+    max-width:640px;
+  }
+  .hero-stats div{padding:22px 24px 0 0;}
+  .hero-stats .num{
+    font-family:'Big Shoulders Display';font-weight:800;color:var(--white);
+    font-size:36px;
+  }
+  .hero-stats .num span{color:var(--gold-400);}
+  .hero-stats .label{color:var(--ink-mute);font-size:12px;margin-top:4px;letter-spacing:0.03em;}
+
+  .hero-image-wrap{margin-top:42px;position:relative;border-radius:24px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.22);}
+  .hero-image{width:100%;height:420px;object-fit:cover;display:block;}
+  .hero-image-badge{position:absolute;left:22px;bottom:22px;background:rgba(8,15,28,0.88);color:var(--white);font-size:13px;font-weight:700;letter-spacing:0.09em;padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,0.25);}
+
+  .fleet-visual{position:relative;background:var(--navy-900);padding:0;min-height:240px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;}
+  .fleet-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,15,28,0) 0%,rgba(8,15,28,.72) 55%,rgba(8,15,28,.9) 100%);pointer-events:none;}
+  .fleet-photo{width:100%;height:100%;object-fit:cover;display:block;}
+  .fleet-tag{position:absolute;top:18px;left:18px;background:var(--gold-500);color:var(--navy-950);font-family:'JetBrains Mono';font-size:11px;padding:6px 12px;letter-spacing:0.08em;z-index:1;}
+
+  .gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;}
+  .gallery-card{background:var(--white);border:1px solid rgba(11,22,38,0.12);border-radius:20px;overflow:hidden;box-shadow:0 20px 40px rgba(11,22,38,0.1);transition:transform .3s ease,box-shadow .3s ease;}
+  .gallery-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(11,22,38,0.14);}
+  .gallery-card img{width:100%;height:240px;object-fit:cover;display:block;}
+  .gallery-copy{padding:26px 24px 28px;}
+  .gallery-copy h3{font-size:22px;margin-bottom:10px;}
+  .gallery-copy p{color:var(--navy-900);opacity:0.76;line-height:1.75;font-size:15px;}
+
+  @media (max-width:880px){.gallery-grid{grid-template-columns:1fr;}}
+
+  /* car silhouette illustration in hero */
+  .hero-illustration{
+    position:absolute;right:-4%;bottom:-6%;width:52%;max-width:640px;z-index:1;opacity:0.9;
+  }
+  @media (max-width:940px){.hero-illustration{display:none;}}
+
+  /* ---------- section shell ---------- */
+  section{position:relative;padding:110px 0;}
+  .section-head{max-width:620px;margin-bottom:56px;}
+  .section-head .eyebrow{color:var(--gold-500);}
+  .section-head h2{font-size:clamp(34px,4.2vw,52px);}
+  .section-head p{color:var(--navy-900);opacity:0.65;margin-top:16px;font-size:16px;line-height:1.65;}
+  section.dark .section-head h2, section.dark h2{color:var(--white);}
+  section.dark .section-head p{color:var(--ink-mute);opacity:1;}
+
+  section.dark{
+    background:var(--navy-900);
+    color:var(--white);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+
+  /* ---------- profile / mission-vision-values ---------- */
+  #profile .wrap{display:grid;grid-template-columns:1.05fr 0.95fr;gap:70px;}
+  .profile-copy p{font-size:16px;line-height:1.75;color:var(--navy-900);opacity:0.75;margin-bottom:18px;}
+  .profile-copy p strong{color:var(--navy-900);opacity:1;}
+  .mvv{display:flex;flex-direction:column;gap:0;}
+  .mvv-item{
+    display:flex;gap:20px;padding:26px 0;border-top:1px solid rgba(11,22,38,0.12);
+  }
+  .mvv-item:last-child{border-bottom:1px solid rgba(11,22,38,0.12);}
+  .mvv-icon{
+    width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold-500);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .mvv-icon svg{width:20px;height:20px;stroke:var(--gold-500);}
+  .mvv-item h4{font-size:20px;margin-bottom:8px;letter-spacing:0.02em;}
+  .mvv-item p, .mvv-item ul{font-size:14.5px;color:var(--navy-900);opacity:0.68;line-height:1.6;}
+  .mvv-item ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;margin-top:6px;}
+  .mvv-item ul li::before{content:"— ";color:var(--gold-500);}
+
+  @media (max-width:880px){
+    #profile .wrap{grid-template-columns:1fr;gap:40px;}
+  }
+
+  /* ---------- services ---------- */
+  .services-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
+  .service-card{
+    background:var(--navy-900);padding:44px 40px;position:relative;
+    transition:background .3s ease;
+  }
+  .service-card:hover{background:var(--navy-800);}
+  .service-num{
+    font-family:'JetBrains Mono';font-size:12px;color:var(--gold-500);letter-spacing:0.1em;
+  }
+  .service-icon{width:52px;height:52px;margin:22px 0 24px;}
+  .service-icon svg{width:100%;height:100%;stroke:var(--gold-400);fill:none;}
+  .service-card h3{font-size:26px;color:var(--white);margin-bottom:14px;letter-spacing:0.01em;}
+  .service-card p{color:var(--ink-mute);font-size:14.5px;line-height:1.7;}
+  @media (max-width:760px){.services-grid{grid-template-columns:1fr;}}
+
+  /* ---------- fleet ---------- */
+  #fleet{background:var(--off-white);}
+  .fleet-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  .fleet-card{
+    background:var(--white);border:1px solid rgba(11,22,38,0.1);
+    display:flex;flex-direction:column;overflow:hidden;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .fleet-card:hover{transform:translateY(-6px);box-shadow:0 24px 50px -20px rgba(11,22,38,0.35);}
+  .fleet-visual{
+    background:linear-gradient(160deg,var(--navy-900),var(--navy-950));
+    padding:36px 30px 10px;position:relative;min-height:190px;
+    display:flex;align-items:flex-end;justify-content:center;
+  }
+  .fleet-visual svg{width:88%;}
+  .fleet-tag{
+    position:absolute;top:18px;left:18px;background:var(--gold-500);color:var(--navy-950);
+    font-family:'JetBrains Mono';font-size:11px;padding:4px 10px;letter-spacing:0.08em;
+  }
+  .fleet-body{padding:30px 32px 34px;}
+  .fleet-body h3{font-size:26px;margin-bottom:6px;}
+  .fleet-body .seats{color:var(--gold-500);font-size:13px;font-weight:700;letter-spacing:0.05em;margin-bottom:18px;display:block;}
+  .fleet-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;}
+  .fleet-feats li{font-size:13.5px;color:var(--navy-900);opacity:0.75;display:flex;align-items:center;gap:8px;}
+  .fleet-feats li svg{width:13px;height:13px;stroke:var(--gold-500);flex-shrink:0;}
+  @media (max-width:760px){.fleet-grid{grid-template-columns:1fr;}}
+
+  /* ---------- why choose ---------- */
+  #why .wrap > .section-head{margin-bottom:64px;}
+  .why-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;}
+  .why-item{
+    padding:0 22px 0 0;border-left:1px solid rgba(11,22,38,0.12);padding-left:22px;
+  }
+  .why-item:first-child{border-left:none;padding-left:0;}
+  .why-icon{width:34px;height:34px;margin-bottom:20px;}
+  .why-icon svg{width:100%;height:100%;stroke:var(--gold-500);fill:none;}
+  .why-item h4{font-size:16px;letter-spacing:0.02em;margin-bottom:10px;}
+  .why-item p{font-size:13.5px;color:var(--navy-900);opacity:0.65;line-height:1.6;}
+  @media (max-width:940px){
+    .why-grid{grid-template-columns:repeat(2,1fr);row-gap:36px;column-gap:24px;}
+    .why-item{border-left:none !important;padding-left:0 !important;padding-top:22px;border-top:1px solid rgba(11,22,38,0.12);}
+    .why-item:first-child{border-top:none;padding-top:0;}
+  }
+
+  /* ---------- booking / CTA band ---------- */
+  #book{
+    background:var(--navy-950);
+    padding:0;
+  }
+  .book-inner{
+    display:grid;grid-template-columns:1fr 1fr;
+    max-width:var(--maxw);margin:0 auto;
+  }
+  .book-copy{padding:100px 32px 100px 32px;}
+  .book-copy .eyebrow{color:var(--gold-300);}
+  .book-copy h2{color:var(--white);font-size:clamp(32px,4vw,46px);margin-bottom:20px;}
+  .book-copy p{color:var(--ink-mute);font-size:15.5px;line-height:1.7;max-width:420px;}
+  .book-contact{margin-top:34px;display:flex;flex-direction:column;gap:14px;}
+  .book-contact a{
+    display:flex;align-items:center;gap:12px;color:var(--white);font-size:15px;font-weight:600;
+    transition:color .2s ease;
+  }
+  .book-contact a:hover{color:var(--gold-300);}
+  .book-contact svg{width:18px;height:18px;stroke:var(--gold-400);flex-shrink:0;}
+
+  .book-form{
+    background:var(--navy-900);border-left:1px solid var(--line);
+    padding:100px 40px 100px 40px;
+  }
+  .book-form h3{color:var(--white);font-size:22px;margin-bottom:8px;letter-spacing:0.02em;}
+  .book-form .form-sub{color:var(--ink-mute);font-size:13.5px;margin-bottom:30px;display:block;}
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;color:var(--gold-300);font-size:11px;font-weight:600;
+    letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;
+  }
+  .field input, .field select{
+    width:100%;background:var(--navy-800);border:1px solid rgba(201,154,62,0.3);
+    color:var(--white);padding:13px 14px;font-family:'Manrope';font-size:14px;
+    border-radius:2px;outline:none;transition:border-color .2s ease;
+  }
+  .field input::placeholder, .field textarea::placeholder{color:#5c7089;}
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--gold-400);}
+  .field textarea{
+    width:100%;background:var(--navy-800);border:1px solid rgba(201,154,62,0.3);
+    color:var(--white);padding:12px 14px;font-family:'Manrope';font-size:14px;
+    border-radius:2px;resize:vertical;min-height:104px;outline:none;
+  }
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .submit-btn{
+    width:100%;background:var(--gold-500);color:var(--navy-950);font-weight:700;
+    font-size:13px;letter-spacing:0.07em;text-transform:uppercase;padding:15px;
+    border:none;border-radius:2px;cursor:pointer;margin-top:6px;transition:background .2s ease;
+  }
+  .submit-btn:hover{background:var(--gold-300);}
+  .form-note{
+    margin-top:16px;color:var(--gold-300);font-size:12.5px;display:none;
+  }
+  .form-note.show{display:block;}
+  @media (max-width:880px){
+    .book-inner{grid-template-columns:1fr;}
+    .book-form{border-left:none;border-top:1px solid var(--line);}
+  }
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy-950);border-top:1px solid var(--line);padding:44px 0 28px;}
+  .footer-top{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px;
+    padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:22px;
+  }
+  .footer-brand{display:flex;align-items:center;gap:10px;color:var(--white);font-family:'Big Shoulders Display';font-size:20px;font-weight:800;}
+  .footer-brand span{color:var(--gold-400);}
+  .footer-links{display:flex;gap:30px;flex-wrap:wrap;}
+  .footer-links a{color:var(--ink-mute);font-size:13px;transition:color .2s ease;}
+  .footer-links a:hover{color:var(--gold-300);}
+  .footer-bottom{
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
+    color:var(--ink-mute);font-size:12.5px;
+  }
+  .footer-bottom .mono{color:#5c7089;}
+
+  @media (max-width:940px){
+    .hero{padding:110px 0 60px;}
+    .hero-illustration{display:none;}
+    .hero-stats{grid-template-columns:1fr;gap:16px;}
+    .hero-image{max-height:none;height:auto;}
+    .book-copy, .book-form{padding:60px 24px;}
+    .carousel-controls{flex-direction:column;gap:16px;}
+    .why-grid{grid-template-columns:1fr 1fr;row-gap:30px;column-gap:20px;}
+  }
+  @media (max-width:820px){
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .nav-cta{display:none;}
+    #profile .wrap, .book-inner{grid-template-columns:1fr;}
+    .navbar{padding:12px 22px;}
+    .brand-text{font-size:18px;}
+    .hero{padding:96px 0 48px;}
+    .hero-actions{flex-direction:column;align-items:stretch;}
+    .btn-primary,.btn-ghost{width:100%;justify-content:center;}
+    .hero-sub{font-size:15px;max-width:100%;}
+    .service-card{padding:34px 24px;}
+    .fleet-card{margin-bottom:16px;}
+    .fleet-feats{grid-template-columns:1fr;}
+    .field-row{grid-template-columns:1fr;}
+    .wizard-actions{flex-direction:column;}
+    .footer-top{align-items:flex-start;}
+  }
+  @media (max-width:620px){
+    .navbar{padding:12px 16px;}
+    .brand-logo{width:36px;height:36px;}
+    .brand-text{font-size:16px;}
+    .hero h1{font-size:clamp(32px,14vw,42px);}
+    .hero-image-badge{left:16px;bottom:16px;padding:10px 14px;}
+    .book-copy h2{font-size:28px;}
+    .testimonial-card{padding:28px 20px;}
+    .footer-bottom{flex-direction:column;align-items:flex-start;gap:10px;}
+  }
+
+  /* ---------- scroll progress bar ---------- */
+  .scroll-progress-track{height:2px;width:100%;background:rgba(201,154,62,0.15);}
+  .scroll-progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--gold-500),var(--gold-300));transition:width .1s linear;}
+
+  /* ---------- scrollspy active nav ---------- */
+  nav.links a.active{color:var(--white);}
+  nav.links a.active::after{width:100%;}
+
+  /* ---------- fleet tilt ---------- */
+  .fleet-card{transform-style:preserve-3d;will-change:transform;}
+
+  /* ---------- testimonials carousel ---------- */
+  #reviews{background:var(--off-white);}
+  .carousel{overflow:hidden;position:relative;}
+  .carousel-track{display:flex;transition:transform .55s cubic-bezier(.65,0,.35,1);}
+  .testimonial-card{
+    flex:0 0 100%;background:var(--white);border:1px solid rgba(11,22,38,0.1);
+    padding:48px 56px;display:flex;flex-direction:column;gap:22px;min-height:220px;justify-content:center;
+  }
+  .quote-mark{font-family:'Big Shoulders Display';font-size:64px;color:var(--gold-400);line-height:0.6;}
+  .testimonial-text{font-size:19px;line-height:1.6;color:var(--navy-900);max-width:640px;}
+  .testimonial-person{display:flex;align-items:center;gap:14px;}
+  .testimonial-person strong{display:block;font-size:14.5px;}
+  .testimonial-person span{font-size:12.5px;color:var(--navy-900);opacity:0.55;}
+  .avatar{
+    width:42px;height:42px;border-radius:50%;background:var(--navy-900);color:var(--gold-300);
+    display:flex;align-items:center;justify-content:center;font-family:'Big Shoulders Display';
+    font-weight:700;font-size:14px;flex-shrink:0;
+  }
+  .carousel-controls{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:30px;}
+  .carousel-btn{
+    width:40px;height:40px;border-radius:50%;border:1px solid rgba(11,22,38,0.18);
+    background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:border-color .2s ease, background .2s ease;flex-shrink:0;
+  }
+  .carousel-btn svg{width:16px;height:16px;stroke:var(--navy-900);}
+  .carousel-btn:hover{border-color:var(--gold-500);background:var(--gold-500);}
+  .carousel-btn:hover svg{stroke:var(--navy-950);}
+  .carousel-dots{display:flex;gap:8px;}
+  .carousel-dots button{
+    width:8px;height:8px;border-radius:50%;border:none;background:rgba(11,22,38,0.2);
+    cursor:pointer;padding:0;transition:background .2s ease,transform .2s ease;
+  }
+  .carousel-dots button.active{background:var(--gold-500);transform:scale(1.3);}
+  @media (max-width:700px){.testimonial-card{padding:34px 26px;}.testimonial-text{font-size:16px;}}
+
+  /* ---------- FAQ accordion ---------- */
+  #faq{background:var(--off-white);}
+  .accordion{max-width:760px;border-top:1px solid rgba(11,22,38,0.12);}
+  .accordion-item{border-bottom:1px solid rgba(11,22,38,0.12);}
+  .accordion-q{
+    width:100%;background:none;border:none;cursor:pointer;text-align:left;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+    padding:24px 4px;font-family:'Manrope';font-size:16.5px;font-weight:700;color:var(--navy-900);
+  }
+  .accordion-icon{
+    position:relative;width:16px;height:16px;flex-shrink:0;
+  }
+  .accordion-icon::before,.accordion-icon::after{
+    content:"";position:absolute;background:var(--gold-500);top:50%;left:50%;transform:translate(-50%,-50%);transition:transform .3s ease,opacity .3s ease;
+  }
+  .accordion-icon::before{width:16px;height:2px;}
+  .accordion-icon::after{width:2px;height:16px;}
+  .accordion-item.open .accordion-icon::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0;}
+  .accordion-a{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+  .accordion-item.open .accordion-a{max-height:220px;}
+  .accordion-a-inner{padding:0 4px 24px;font-size:14.5px;line-height:1.7;color:var(--navy-900);opacity:0.68;max-width:640px;}
+
+  /* ---------- booking wizard ---------- */
+  .wizard-steps{display:flex;align-items:center;margin-bottom:36px;}
+  .wizard-step{display:flex;align-items:center;gap:10px;opacity:0.4;transition:opacity .3s ease;}
+  .wizard-step.active,.wizard-step.done{opacity:1;}
+  .wizard-step-num{
+    width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold-500);
+    display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono';
+    font-size:12px;color:var(--gold-300);flex-shrink:0;transition:background .3s ease;
+  }
+  .wizard-step.done .wizard-step-num{background:var(--gold-500);color:var(--navy-950);}
+  .wizard-step-label{font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:var(--white);white-space:nowrap;}
+  .wizard-line{flex:1;height:1px;background:rgba(201,154,62,0.3);margin:0 12px;}
+
+  .wizard-panel{display:none;}
+  .wizard-panel.active{display:block;animation:panelIn .4s ease;}
+  @keyframes panelIn{from{opacity:0;transform:translateX(12px);}to{opacity:1;transform:translateX(0);}}
+  .wizard-panel h3{color:var(--white);font-size:22px;margin-bottom:8px;letter-spacing:0.02em;}
+
+  .vehicle-select{display:flex;flex-direction:column;gap:12px;margin:26px 0;}
+  .vehicle-option{
+    display:flex;flex-direction:column;gap:4px;text-align:left;
+    background:var(--navy-800);border:1.5px solid rgba(201,154,62,0.25);color:var(--white);
+    padding:16px 18px;border-radius:2px;cursor:pointer;transition:border-color .2s ease,background .2s ease;
+  }
+  .vehicle-option:hover{border-color:var(--gold-400);}
+  .vehicle-option.selected{border-color:var(--gold-400);background:rgba(201,154,62,0.12);}
+  .vehicle-name{font-weight:700;font-size:15px;}
+  .vehicle-meta{font-size:12.5px;color:var(--ink-mute);font-family:'JetBrains Mono';letter-spacing:0.02em;}
+
+  .ghost-btn{background:transparent;border:1px solid var(--gold-500);color:var(--gold-300);}
+  .ghost-btn:hover{background:rgba(201,154,62,0.12);}
+
+  .fare-result{
+    max-height:0;overflow:hidden;transition:max-height .5s ease,opacity .4s ease;opacity:0;
+    margin-top:0;border:1px solid rgba(201,154,62,0.3);border-radius:2px;
+  }
+  .fare-result.show{max-height:260px;opacity:1;margin-top:20px;}
+  .fare-row{
+    display:flex;justify-content:space-between;padding:12px 18px;font-size:13.5px;
+    color:var(--ink-mute);border-bottom:1px solid rgba(201,154,62,0.15);
+  }
+  .fare-row span:last-child{color:var(--white);font-family:'JetBrains Mono';}
+  .fare-total{background:rgba(201,154,62,0.1);border-bottom:none;}
+  .fare-total span{color:var(--gold-300) !important;font-weight:700;font-size:16px !important;}
+
+  .wizard-actions{display:flex;gap:14px;margin-top:26px;}
+  .wizard-actions .submit-btn{width:auto;flex:1;}
+  .wizard-actions .btn-ghost{flex:0 0 auto;padding:15px 24px;}
+
+  .trip-summary{
+    margin-top:22px;border:1px solid rgba(201,154,62,0.25);padding:16px 18px;
+    font-size:13px;color:var(--ink-mute);line-height:1.9;font-family:'JetBrains Mono';
+  }
+  .trip-summary strong{color:var(--gold-300);}
+  .bank-payment-panel{
+    margin-top:14px;padding:16px;border:1px solid rgba(201,154,62,0.24);
+    border-radius:16px;background:rgba(255,255,255,0.04);
+  }
+  .bank-payment-panel .field-row{margin-bottom:0;}
+  .bank-payment-panel .field-row + .field-row{margin-top:12px;}
+
+  #whatsapp-confirm{text-decoration:none;}
+  .success-check{
+    width:56px;height:56px;border-radius:50%;border:2px solid var(--gold-400);
+    display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+  }
+  .success-check svg{width:26px;height:26px;stroke:var(--gold-400);}
+  .wizard-restart{background:transparent;cursor:pointer;font-family:'Manrope';border-radius:2px;}
+
+  /* ---------- floating social buttons ---------- */
+  .social-fab-stack{
+    position:fixed;right:26px;bottom:26px;z-index:90;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .social-fab{
+    width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;
+    box-shadow:0 10px 30px -8px rgba(0,0,0,0.5);
+    text-decoration:none;
+  }
+  .social-fab svg{width:28px;height:28px;}
+  .whatsapp-fab{background:#25D366;position:relative;}
+  .whatsapp-fab::before{
+    content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;
+    animation:pulse 2.2s ease-out infinite;z-index:-1;
+  }
+  .instagram-fab{background:linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);}
+  .facebook-fab{background:#1877F2;}
+  .sticky-book-btn{
+    position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:95;
+    background:var(--gold-500);color:var(--navy-950);font-weight:800;
+    font-size:13px;letter-spacing:0.08em;text-transform:uppercase;
+    padding:14px 24px;border-radius:999px;box-shadow:0 14px 30px rgba(0,0,0,0.18);
+  }
+  .sticky-book-btn:hover{background:var(--gold-300);} 
+  @keyframes pulse{
+    0%{transform:scale(1);opacity:0.6;}
+    100%{transform:scale(1.9);opacity:0;}
+  }
+  @media (prefers-reduced-motion: reduce){.whatsapp-fab::before{animation:none;}}
+</style>
+</head>
+<body>
+
+<!-- signature route-line svg, drawn across the full page height -->
+<svg id="route-svg" preserveAspectRatio="none">
+  <path id="route-path" d=""></path>
+  <path id="route-progress" d="" stroke-dasharray="0 100000"></path>
+  <circle id="route-dot" r="5" cx="0" cy="0"></circle>
+</svg>
+
+<header>
+  <div class="navbar">
+    <div class="brand">
+      <img src="images/logo.svg" alt="MHSK Capital logo" class="brand-logo">
+      <div class="brand-text">MHSK <span>Capital</span></div>
+    </div>
+    <nav class="links">
+      <a href="#profile" data-nav="profile">Company</a>
+      <a href="#services" data-nav="services">Services</a>
+      <a href="#fleet" data-nav="fleet">Fleet</a>
+      <a href="#reviews" data-nav="reviews">Reviews</a>
+      <a href="#faq" data-nav="faq">FAQ</a>
+      <a href="#book" data-nav="book">Contact</a>
+    </nav>
+    <a href="#book" class="nav-cta">Book a Ride</a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="scroll-progress-track"><div class="scroll-progress-bar" id="scroll-progress-bar"></div></div>
+</header>
+
+<!-- mobile menu -->
+<div id="mobile-menu" style="display:none;position:fixed;inset:0;z-index:99;background:rgba(8,15,28,0.98);flex-direction:column;align-items:center;justify-content:center;gap:34px;">
+  <a href="#profile" class="mobile-link">Company</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#fleet" class="mobile-link">Fleet</a>
+  <a href="#reviews" class="mobile-link">Reviews</a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#book" class="mobile-link">Contact</a>
+</div>
+
+<section class="hero" id="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="eyebrow"><span class="dash"></span> Luxury Car Hire &amp; E-Hailing — South Africa</div>
+      <h1>Driving excellence.<br>Connecting <span class="accent">destinations.</span></h1>
+      <p class="hero-sub">MHSK Consulting Capital delivers safe, reliable, premium mobility — from chauffeur-driven airport transfers in the Mercedes-Benz V300 to group comfort in the Suzuki Ertiga and everyday e-hailing rides in the Hyundai Grand i10.</p>
+      <div class="hero-actions">
+        <a href="#book" class="btn-primary">Book a Ride</a>
+        <a href="#fleet" class="btn-ghost">View the Fleet</a>
+      </div>
+      <div class="hero-image-wrap reveal">
+        <img src="images/vclass.jpeg" alt="Mercedes-Benz V-Class luxury transport" class="hero-image">
+        <div class="hero-image-badge">Luxury V300 • Chauffeur-driven airport transfer</div>
+      </div>
+    </div>
+    <div class="hero-stats reveal">
+      <div><div class="num"><span class="count" data-target="24">0</span><span>/7</span></div><div class="label">Availability</div></div>
+      <div><div class="num"><span class="count" data-target="3">0</span><span>+</span></div><div class="label">Premium Vehicles</div></div>
+      <div><div class="num"><span class="count" data-target="100">0</span><span>%</span></div><div class="label">Vetted Drivers</div></div>
+    </div>
+  </div>
+
+  <svg class="hero-illustration" viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="330" cy="255" rx="220" ry="16" fill="#000" opacity="0.25"/>
+    <g>
+      <path d="M60 210 C55 150 90 110 150 108 L300 106 C350 106 380 130 400 170 L480 178 C495 179 500 190 498 205 L495 218 L60 218 Z" fill="none" stroke="#dfb45c" stroke-width="2.5"/>
+      <path d="M150 108 L170 150 L340 150 L360 118" fill="none" stroke="#dfb45c" stroke-width="2" opacity="0.7"/>
+      <line x1="170" y1="150" x2="170" y2="108" stroke="#dfb45c" stroke-width="1.5" opacity="0.5"/>
+      <line x1="260" y1="150" x2="255" y2="107" stroke="#dfb45c" stroke-width="1.5" opacity="0.5"/>
+      <circle cx="140" cy="220" r="26" fill="#0b1626" stroke="#dfb45c" stroke-width="3"/>
+      <circle cx="140" cy="220" r="9" fill="#dfb45c" opacity="0.6"/>
+      <circle cx="420" cy="220" r="26" fill="#0b1626" stroke="#dfb45c" stroke-width="3"/>
+      <circle cx="420" cy="220" r="9" fill="#dfb45c" opacity="0.6"/>
+    </g>
+    <text x="60" y="290" fill="#8ea0b8" font-family="JetBrains Mono" font-size="12" letter-spacing="2">MERCEDES-BENZ V300 · 7-SEAT</text>
+  </svg>
+</section>
+
+<section id="profile">
+  <div class="wrap">
+    <div class="profile-copy reveal">
+      <div class="eyebrow"><span class="dash" style="background:#c99a3e;"></span> Company Profile</div>
+      <h2 style="font-size:clamp(30px,4vw,44px);margin-bottom:22px;">Built on safety, reliability &amp; premium service.</h2>
+      <p><strong>MHSK Consulting Capital</strong> is a professional transport company committed to delivering safe, reliable and premium mobility solutions across South Africa.</p>
+      <p>We specialise in <strong>Luxury Car Hire</strong> and <strong>E-Hailing services</strong> designed to meet the diverse needs of individuals, corporates and businesses.</p>
+      <p>Our mission is to provide world-class transport experiences through exceptional service, modern vehicles and professional drivers.</p>
+    </div>
+    <div class="mvv reveal">
+      <div class="mvv-item">
+        <div class="mvv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg></div>
+        <div><h4>Our Mission</h4><p>To deliver safe, reliable and premium transport solutions that connect people to opportunities and destinations.</p></div>
+      </div>
+      <div class="mvv-item">
+        <div class="mvv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div><h4>Our Vision</h4><p>To be the most trusted and preferred transport company, known for excellence, innovation and customer satisfaction.</p></div>
+      </div>
+      <div class="mvv-item">
+        <div class="mvv-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 2l3.5 5.5L22 9l-5 5 1.5 8L12 18l-6.5 4L7 14 2 9l6.5-1.5z"/></svg></div>
+        <div>
+          <h4>Our Values</h4>
+          <ul>
+            <li>Safety First</li>
+            <li>Reliability</li>
+            <li>Customer Focus</li>
+            <li>Professionalism</li>
+            <li>Integrity</li>
+            <li>Excellence</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dash" style="background:#c99a3e;"></span> Our Services</div>
+      <h2>Two ways to move.</h2>
+      <p>Whichever you choose, every trip is built around the same standard: professional drivers, well-maintained vehicles and dependable timing.</p>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01 / TRAVEL IN STYLE</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" stroke-width="1.6"><path d="M6 30 L9 20 C10 16 14 14 18 14 L30 14 C34 14 38 16 39 20 L42 30"/><rect x="4" y="30" width="40" height="9" rx="2"/><circle cx="13" cy="39" r="3.5" fill="#0b1626"/><circle cx="35" cy="39" r="3.5" fill="#0b1626"/><line x1="6" y1="22" x2="42" y2="22"/></svg>
+        </div>
+        <h3>Luxury Car Hire</h3>
+        <p>Travel in style and comfort with our premium Mercedes-Benz V300. Perfect for airport transfers, business travel, events, roadshows and special occasions.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02 / RIDES ON DEMAND</div>
+        <div class="service-icon">
+          <svg viewBox="0 0 48 48" stroke-width="1.6"><rect x="14" y="4" width="20" height="40" rx="4"/><line x1="14" y1="34" x2="34" y2="34"/><circle cx="24" cy="39" r="1.4" fill="#dfb45c" stroke="none"/><path d="M20 18 L27 18 L23 25 L28 25 L19 34 L22 26 L18 26 Z" fill="#dfb45c" stroke="none"/></svg>
+        </div>
+        <h3>E-Hailing Services</h3>
+        <p>Fast, safe and convenient rides at your fingertips. Book a ride on our reliable Hyundai Grand i10, or choose the Suzuki Ertiga for family and group comfort across the city.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fleet">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dash" style="background:#c99a3e;"></span> Our Fleet</div>
+      <h2>Three vehicles. Every occasion.</h2>
+    </div>
+    <div class="fleet-grid reveal">
+      <div class="fleet-card">
+        <div class="fleet-visual">
+          <div class="fleet-tag">V300</div>
+          <img src="images/vclass.jpeg" alt="Mercedes-Benz V300 luxury vehicle" class="fleet-photo">
+        </div>
+        <div class="fleet-body">
+          <h3>Mercedes-Benz V300</h3>
+          <span class="seats">7-Seater Luxury</span>
+          <ul class="fleet-feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Spacious &amp; comfortable</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Premium interior</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Ideal for business &amp; VIP</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Air conditioning</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Professional chauffeurs</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fleet-card">
+        <div class="fleet-visual">
+          <div class="fleet-tag">GRAND i10</div>
+          <img src="images/hyundai.jpeg" alt="Hyundai Grand i10 e-hailing vehicle" class="fleet-photo">
+        </div>
+        <div class="fleet-body">
+          <h3>Hyundai Grand i10</h3>
+          <span class="seats">4-Seater Comfort</span>
+          <ul class="fleet-feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Fuel efficient</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Reliable &amp; affordable</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Perfect for daily rides</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Air conditioning</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Safe &amp; convenient</li>
+          </ul>
+        </div>
+      </div>
+      <div class="fleet-card">
+        <div class="fleet-visual">
+          <div class="fleet-tag">ERTIGA</div>
+          <img src="images/suzukiertiga.jpeg" alt="Suzuki Ertiga family vehicle" class="fleet-photo">
+        </div>
+        <div class="fleet-body">
+          <h3>Suzuki Ertiga</h3>
+          <span class="seats">6-Seater Comfort</span>
+          <ul class="fleet-feats">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Spacious and practical</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Fuel-efficient trips</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Ideal for family travel</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Air conditioning</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke-width="3"><path d="M4 12l5 5L20 6"/></svg>Comfortable city transfer</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dash" style="background:#c99a3e;"></span> Photo Gallery</div>
+      <h2>See the fleet up close.</h2>
+      <p>Browse real vehicle photos and get a feel for the premium comfort and interior space before booking your ride.</p>
+    </div>
+    <div class="gallery-grid reveal">
+      <div class="gallery-card">
+        <img src="images/vclass.jpeg" alt="Mercedes-Benz V-Class interior and exterior" />
+        <div class="gallery-copy">
+          <h3>Mercedes-Benz V300</h3>
+          <p>Executive luxury transport with refined interior, generous legroom and smart luggage capacity.</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <img src="images/vclassblack.jpeg" alt="Mercedes-Benz V300 black luxury transport" />
+        <div class="gallery-copy">
+          <h3>Mercedes-Benz V300</h3>
+          <p>Stylish black V300 for VIP transfers and special events with elevated on-board comfort.</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <img src="images/hyundai.jpeg" alt="Hyundai Grand i10 city ride" />
+        <div class="gallery-copy">
+          <h3>Hyundai Grand i10</h3>
+          <p>Compact, comfortable and reliable — ideal for daily pickups, short trips and affordable e-hailing travel.</p>
+        </div>
+      </div>
+      <div class="gallery-card">
+        <img src="images/suzukiertiga.jpeg" alt="Suzuki Ertiga family and group transport" />
+        <div class="gallery-copy">
+          <h3>Suzuki Ertiga</h3>
+          <p>Family-friendly group transport with flexible seating and smooth city or airport transfers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dash" style="background:#c99a3e;"></span> Client Reviews</div>
+      <h2>Trusted by riders across Gauteng.</h2>
+    </div>
+    <div class="carousel reveal" id="carousel">
+      <div class="carousel-track" id="carousel-track">
+        <div class="testimonial-card">
+          <div class="quote-mark">“</div>
+          <p class="testimonial-text">Booked the V300 for a corporate roadshow across three cities. Immaculate vehicle, punctual driver, zero stress on our side.</p>
+          <div class="testimonial-person"><div class="avatar">TM</div><div><strong>Thabo M.</strong><span>Corporate Client, Sandton</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">“</div>
+          <p class="testimonial-text">Use the e-hailing service almost daily for the school run. Always on time, always a clean car, always friendly.</p>
+          <div class="testimonial-person"><div class="avatar">NP</div><div><strong>Nomvula P.</strong><span>Regular Rider, Midrand</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">“</div>
+          <p class="testimonial-text">Airport transfer at 4am and the driver was already waiting curbside. That's the kind of reliability we book on repeat for.</p>
+          <div class="testimonial-person"><div class="avatar">RD</div><div><strong>Riaan D.</strong><span>Frequent Flyer, OR Tambo</span></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="quote-mark">“</div>
+          <p class="testimonial-text">Hired the V300 for a wedding party transfer — seven of us travelled together in real comfort. Would book again in a heartbeat.</p>
+          <div class="testimonial-person"><div class="avatar">LK</div><div><strong>Lerato K.</strong><span>Event Client, Pretoria</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="carousel-btn" id="carousel-prev" aria-label="Previous review">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="carousel-dots" id="carousel-dots"></div>
+      <button class="carousel-btn" id="carousel-next" aria-label="Next review">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="dark">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dash" style="background:#c99a3e;"></span> Why Choose MHSK</div>
+      <h2>We drive you. You relax.</h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-item">
+        <div class="why-icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h4>Safe &amp; Reliable</h4>
+        <p style="color:var(--ink-mute);">Your safety is our top priority.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></svg></div>
+        <h4>Professional Drivers</h4>
+        <p style="color:var(--ink-mute);">Trained, vetted and customer-focused.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><path d="M3 17h2l1.5-6h11L19 17h2"/><rect x="5" y="17" width="14" height="3" rx="1"/><circle cx="8" cy="20" r="1.2"/><circle cx="16" cy="20" r="1.2"/></svg></div>
+        <h4>Modern Fleet</h4>
+        <p style="color:var(--ink-mute);">Well-maintained V300, Ertiga &amp; Grand i10.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h4>24/7 Availability</h4>
+        <p style="color:var(--ink-mute);">We are available anytime, anywhere.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.3c2.3.3 4 2.3 4 5.7"/></svg></div>
+        <h4>Customer Focused</h4>
+        <p style="color:var(--ink-mute);">We go the extra mile for your satisfaction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dash" style="background:#c99a3e;"></span> FAQ</div>
+      <h2>Good to know.</h2>
+    </div>
+    <div class="accordion reveal" id="accordion">
+      <div class="accordion-item open">
+        <button class="accordion-q">
+          <span>How far in advance should I book the V300?</span>
+          <span class="accordion-icon"></span>
+        </button>
+        <div class="accordion-a"><div class="accordion-a-inner">For events, roadshows and airport transfers we recommend booking at least 24 hours ahead so we can confirm your preferred driver and vehicle. E-hailing rides can be requested on demand.</div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-q">
+          <span>Which areas do you operate in?</span>
+          <span class="accordion-icon"></span>
+        </button>
+        <div class="accordion-a"><div class="accordion-a-inner">We're based in South Africa and cover Gauteng and surrounds, including OR Tambo, Lanseria and inter-city corporate transfers. Get in touch if you need a route outside this area.</div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-q">
+          <span>Can I cancel or reschedule a booking?</span>
+          <span class="accordion-icon"></span>
+        </button>
+        <div class="accordion-a"><div class="accordion-a-inner">Yes — reach out by phone or WhatsApp as early as possible and we'll rearrange your trip at no extra cost, subject to availability.</div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-q">
+          <span>How is the fare calculated?</span>
+          <span class="accordion-icon"></span>
+        </button>
+        <div class="accordion-a"><div class="accordion-a-inner">Fares are made up of a base call-out fee plus a per-kilometre rate for your route, shown up front in the fare estimator before you confirm — no surprises on arrival.</div></div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-q">
+          <span>Are your drivers vetted?</span>
+          <span class="accordion-icon"></span>
+        </button>
+        <div class="accordion-a"><div class="accordion-a-inner">Every MHSK driver is background-checked, licensed and trained on customer care before they take their first booking.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="book">
+  <div class="book-inner">
+    <div class="book-copy reveal">
+      <div class="eyebrow"><span class="dash" style="background:#e8c170;"></span> Get In Touch</div>
+      <h2>Ready to ride?</h2>
+      <p>Reach out directly, or send a quick enquiry and our team will confirm your booking.</p>
+      <div class="book-contact">
+        <a href="tel:+27790624557"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 2 .7 3a2 2 0 0 1-.5 2.1L8 10.1a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c1 .4 2 .6 3 .7a2 2 0 0 1 1.7 2z"/></svg> 079 062 4557 / 063 863 2693</a>
+        <a href="mailto:mhskconsultingcapital@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg> mhskconsultingcapital@gmail.com</a>
+        <a href="https://www.mhskcapital.co.za" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 4 6 4 9s-1.5 6.3-4 9c-2.5-2.7-4-6-4-9s1.5-6.3 4-9z"/></svg> www.mhskcapital.co.za</a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 21s-7-5.2-9.5-9.2C.6 8.6 2 5 5.4 4.4 7.6 4 9.7 5 12 7.4 14.3 5 16.4 4 18.6 4.4 22 5 23.4 8.6 21.5 11.8 19 15.8 12 21 12 21z"/></svg> Serving Gauteng and surrounding areas</a>
+      </div>
+      <div style="margin-top:24px;padding:18px 20px;border:1px solid rgba(201,154,62,0.25);background:rgba(201,154,62,0.08);border-radius:8px;max-width:500px;">
+        <p style="font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--gold-300);margin-bottom:8px;">Booking calendar</p>
+        <p style="font-size:14px;line-height:1.7;color:var(--white);">Choose your start date, duration, and preferred vehicle. We’ll confirm availability and payment details shortly.</p>
+      </div>
+    </div>
+    <div class="book-form reveal">
+      <div class="wizard-steps">
+        <div class="wizard-step active" data-step="1"><span class="wizard-step-num">1</span><span class="wizard-step-label">Vehicle</span></div>
+        <div class="wizard-line"></div>
+        <div class="wizard-step" data-step="2"><span class="wizard-step-num">2</span><span class="wizard-step-label">Trip</span></div>
+        <div class="wizard-line"></div>
+        <div class="wizard-step" data-step="3"><span class="wizard-step-num">3</span><span class="wizard-step-label">Confirm</span></div>
+      </div>
+
+      <form id="booking-form">
+        <!-- STEP 1: choose vehicle -->
+        <div class="wizard-panel active" data-panel="1">
+          <h3>Choose your vehicle</h3>
+          <span class="form-sub">Pick the service that fits your trip.</span>
+          <div class="vehicle-select">
+            <button type="button" class="vehicle-option selected" data-vehicle="v300" data-rate-base="150" data-rate-km="18" data-rate-fee="50">
+              <span class="vehicle-name">Mercedes-Benz V300</span>
+              <span class="vehicle-meta">7-Seater Luxury · from R150 + R18/km</span>
+            </button>
+            <button type="button" class="vehicle-option" data-vehicle="i10" data-rate-base="60" data-rate-km="9" data-rate-fee="15">
+              <span class="vehicle-name">Hyundai Grand i10</span>
+              <span class="vehicle-meta">4-Seater E-Hailing · from R60 + R9/km</span>
+            </button>
+            <button type="button" class="vehicle-option" data-vehicle="ertiga" data-rate-base="110" data-rate-km="12" data-rate-fee="25">
+              <span class="vehicle-name">Suzuki Ertiga</span>
+              <span class="vehicle-meta">6-Seater Comfort · from R110 + R12/km</span>
+            </button>
+          </div>
+          <button type="button" class="submit-btn wizard-next" data-goto="2">Continue</button>
+        </div>
+
+        <!-- STEP 2: trip details + fare estimate -->
+        <div class="wizard-panel" data-panel="2">
+          <h3>Trip details</h3>
+          <span class="form-sub">Get an instant fare estimate for your route.</span>
+          <div class="field-row">
+            <div class="field">
+              <label for="pickup">Pickup Location</label>
+              <input type="text" id="pickup" placeholder="e.g. OR Tambo Airport">
+            </div>
+            <div class="field">
+              <label for="dropoff">Drop-off Location</label>
+              <input type="text" id="dropoff" placeholder="e.g. Sandton CBD">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="date">Date &amp; Time</label>
+              <input type="datetime-local" id="date">
+            </div>
+            <div class="field">
+              <label for="duration">Days</label>
+              <input type="number" id="duration" min="1" max="14" value="1" step="1">
+            </div>
+          </div>
+          <button type="button" class="submit-btn ghost-btn" id="calc-fare-btn">Calculate Fare Estimate</button>
+
+          <div class="fare-result" id="fare-result">
+            <div class="fare-row"><span>Base call-out</span><span id="fare-base">R0</span></div>
+            <div class="fare-row"><span>Distance</span><span id="fare-distance">0 km</span></div>
+            <div class="fare-row"><span>Per-km rate</span><span id="fare-rate">R0/km</span></div>
+            <div class="fare-row"><span>Service fee</span><span id="fare-fee">R0</span></div>
+            <div class="fare-row"><span>Days</span><span id="fare-days">1</span></div>
+            <div class="fare-row fare-total"><span>Estimated total</span><span id="fare-total">R0</span></div>
+          </div>
+
+          <div class="wizard-actions">
+            <button type="button" class="btn-ghost wizard-back" data-goto="1">Back</button>
+            <button type="button" class="submit-btn wizard-next" data-goto="3">Continue</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: contact + confirm -->
+        <div class="wizard-panel" data-panel="3">
+          <h3>Confirm your booking</h3>
+          <span class="form-sub">Last step — how should we reach you?</span>
+          <div class="field-row">
+            <div class="field">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="Your name" required>
+            </div>
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" placeholder="+27..." required>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="payment-method">How would you like to pay?</label>
+              <select id="payment-method">
+                <option value="Apple Pay">Apple Pay</option>
+                <option value="PayFast">PayFast (card / instant EFT)</option>
+                <option value="EFT">EFT</option>
+                <option value="Bank transfer">Bank transfer</option>
+                <option value="Cash in person">Cash in person</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="payment-details">Payment details</label>
+              <textarea id="payment-details" rows="3" placeholder="Add Apple Pay notes, EFT reference, transfer details, or payment notes"></textarea>
+            </div>
+          </div>
+
+          <div class="bank-payment-panel" id="bank-payment-panel" style="display:none;">
+            <div class="field-row">
+              <div class="field">
+                <label for="bank-name">Bank</label>
+                <select id="bank-name">
+                  <option value="">Select your bank</option>
+                  <option value="FNB">FNB</option>
+                  <option value="Absa">Absa</option>
+                  <option value="Standard Bank">Standard Bank</option>
+                  <option value="Nedbank">Nedbank</option>
+                  <option value="Capitec">Capitec</option>
+                  <option value="TymeBank">TymeBank</option>
+                  <option value="African Bank">African Bank</option>
+                  <option value="Investec">Investec</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="payment-reference">Payment reference</label>
+                <input type="text" id="payment-reference" placeholder="Generated reference" readonly>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="account-holder">Account holder</label>
+                <input type="text" id="account-holder" placeholder="Name on account">
+              </div>
+              <div class="field">
+                <label for="account-number">Account number</label>
+                <input type="text" id="account-number" inputmode="numeric" placeholder="Bank account number">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="branch-code">Branch code</label>
+                <input type="text" id="branch-code" placeholder="Branch code">
+              </div>
+              <div class="field">
+                <label for="bank-note">Bank note</label>
+                <input type="text" id="bank-note" placeholder="Optional note">
+              </div>
+            </div>
+            <p style="font-size:12px;color:var(--ink-mute);margin-top:8px;line-height:1.6;">We’ll include the selected bank, account details, and your booking reference in the confirmation message.</p>
+          </div>
+
+          <p style="font-size:12px;color:var(--ink-mute);margin-top:8px;line-height:1.6;">Choose Apple Pay, EFT, bank transfer, or another option below. For EFT or bank transfer, we’ll collect the bank account details and reference automatically.</p>
+
+          <div class="trip-summary" id="trip-summary"></div>
+
+          <div class="wizard-actions">
+            <button type="button" class="btn-ghost wizard-back" data-goto="2">Back</button>
+            <button type="submit" class="submit-btn">Confirm Booking</button>
+          </div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="wizard-panel" data-panel="success">
+          <div class="success-check">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M4 12l5 5L20 6"/></svg>
+          </div>
+          <h3>Booking noted</h3>
+          <span class="form-sub">Reference <strong id="booking-ref" class="mono" style="color:var(--gold-300);"></strong> — our team will confirm shortly.</span>
+          <a href="#" id="whatsapp-confirm" target="_blank" rel="noopener" class="submit-btn" style="display:block;text-align:center;text-decoration:none;margin-top:22px;">Send Details via WhatsApp</a>
+          <a href="#" id="sms-confirm" class="btn-ghost" style="display:none;width:100%;text-align:center;text-decoration:none;margin-top:12px;">Send Confirmation SMS</a>
+          <button type="button" class="btn-ghost wizard-restart" style="width:100%;margin-top:12px;text-align:center;">Start a New Booking</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">MHSK <span>Consulting Capital</span></div>
+      <div class="footer-links">
+        <a href="#profile">Company</a>
+        <a href="#services">Services</a>
+        <a href="#fleet">Fleet</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#book">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> MHSK Consulting Capital. All rights reserved.</span>
+      <span class="mono">Premium Transport Solutions — Anytime. Anywhere.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#book" class="sticky-book-btn">Book now</a>
+<div class="social-fab-stack">
+  <a href="https://wa.me/27790624557?text=Hi%20MHSK%2C%20I%27d%20like%20to%20enquire%20about%20a%20ride." target="_blank" rel="noopener" class="social-fab whatsapp-fab" aria-label="Chat on WhatsApp" id="whatsapp-fab">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8 1-.2.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5-.1-.1-.6-1.5-.8-2-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 2 3 4.7 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+  </a>
+  <a href="https://www.instagram.com/mhsk_consulting_capital?igsh=MTQ5ZGZpOG9obG4xcQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" class="social-fab instagram-fab" aria-label="Visit Instagram">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.2A4.8 4.8 0 1 1 7.2 12 4.8 4.8 0 0 1 12 7.2zm0 2A2.8 2.8 0 1 0 14.8 12 2.8 2.8 0 0 0 12 9.2zm5.2-3.3a1.1 1.1 0 1 1-1.1 1.1 1.1 1.1 0 0 1 1.1-1.1z"/></svg>
+  </a>
+  <a href="https://www.facebook.com/share/1DJZRhq9PY/?mibextid=wwXIfr" target="_blank" rel="noopener" class="social-fab facebook-fab" aria-label="Share on Facebook">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.41c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.23.2 2.23.2v2.45h-1.25c-1.23 0-1.61.77-1.61 1.56v1.87h2.74l-.44 2.9h-2.3V22c4.78-.75 8.44-4.91 8.44-9.93z"/></svg>
+  </a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* mobile menu */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  burger.addEventListener('click', () => {
+    const isOpen = mobileMenu.style.display === 'flex';
+    mobileMenu.style.display = isOpen ? 'none' : 'flex';
+  });
+  document.querySelectorAll('.mobile-link').forEach(a => {
+    a.style.cssText = "color:#f2efe8;font-family:'Big Shoulders Display';font-size:28px;text-transform:uppercase;letter-spacing:0.03em;";
+    a.addEventListener('click', () => mobileMenu.style.display = 'none');
+  });
+
+  /* scroll reveal */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  /* ---------- scroll progress bar ---------- */
+  const progressBar = document.getElementById('scroll-progress-bar');
+  function updateProgressBar(){
+    const max = document.body.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+    progressBar.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', updateProgressBar);
+  window.addEventListener('resize', updateProgressBar);
+
+  /* ---------- scrollspy ---------- */
+  const navAnchors = document.querySelectorAll('nav.links a[data-nav]');
+  const spySections = Array.from(navAnchors).map(a => document.getElementById(a.dataset.nav)).filter(Boolean);
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const link = document.querySelector(`nav.links a[data-nav="${entry.target.id}"]`);
+      if(!link) return;
+      if(entry.isIntersecting) {
+        navAnchors.forEach(a => a.classList.remove('active'));
+        link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  spySections.forEach(s => spyObserver.observe(s));
+
+  /* ---------- animated stat counters ---------- */
+  const counters = document.querySelectorAll('.count');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1100;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target);
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterObserver.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(c => counterObserver.observe(c));
+
+  /* ---------- fleet card tilt ---------- */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!prefersReducedMotion){
+    document.querySelectorAll('.fleet-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `translateY(-6px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 8).toFixed(2)}deg)`;
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  /* ---------- testimonials carousel ---------- */
+  const track = document.getElementById('carousel-track');
+  const slides = track ? Array.from(track.children) : [];
+  const dotsWrap = document.getElementById('carousel-dots');
+  let slideIndex = 0;
+  let carouselTimer;
+
+  function renderDots(){
+    dotsWrap.innerHTML = '';
+    slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      if(i === slideIndex) b.classList.add('active');
+      b.addEventListener('click', () => goToSlide(i));
+      dotsWrap.appendChild(b);
+    });
+  }
+  function goToSlide(i){
+    slideIndex = (i + slides.length) % slides.length;
+    track.style.transform = `translateX(-${slideIndex * 100}%)`;
+    Array.from(dotsWrap.children).forEach((d, idx) => d.classList.toggle('active', idx === slideIndex));
+  }
+  function startAutoplay(){
+    clearInterval(carouselTimer);
+    carouselTimer = setInterval(() => goToSlide(slideIndex + 1), 5500);
+  }
+  if(track && slides.length){
+    renderDots();
+    document.getElementById('carousel-prev').addEventListener('click', () => { goToSlide(slideIndex - 1); startAutoplay(); });
+    document.getElementById('carousel-next').addEventListener('click', () => { goToSlide(slideIndex + 1); startAutoplay(); });
+    document.getElementById('carousel').addEventListener('mouseenter', () => clearInterval(carouselTimer));
+    document.getElementById('carousel').addEventListener('mouseleave', startAutoplay);
+    startAutoplay();
+  }
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.accordion-item').forEach(item => {
+    item.querySelector('.accordion-q').addEventListener('click', () => {
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('open'));
+      if(!wasOpen) item.classList.add('open');
+    });
+  });
+
+  /* ---------- booking wizard ---------- */
+  const wizardForm = document.getElementById('booking-form');
+  if(wizardForm){
+    const panels = wizardForm.querySelectorAll('.wizard-panel');
+    const steps = document.querySelectorAll('.wizard-step');
+    const paymentMethodSelect = document.getElementById('payment-method');
+    const bankPanel = document.getElementById('bank-payment-panel');
+    const paymentReferenceInput = document.getElementById('payment-reference');
+    const bankNameInput = document.getElementById('bank-name');
+    const accountHolderInput = document.getElementById('account-holder');
+    const accountNumberInput = document.getElementById('account-number');
+    const branchCodeInput = document.getElementById('branch-code');
+    const bankNoteInput = document.getElementById('bank-note');
+    let selectedVehicle = { name: 'Mercedes-Benz V300', base: 150, km: 18, fee: 50 };
+    let lastFare = null;
+    let lastDistance = null;
+    let lastDays = 1;
+
+    function showPanel(n){
+      panels.forEach(p => p.classList.toggle('active', p.dataset.panel == n));
+      steps.forEach(s => {
+        const sNum = parseInt(s.dataset.step, 10);
+        s.classList.toggle('active', sNum == n);
+        s.classList.toggle('done', sNum < n);
+      });
+    }
+    wizardForm.querySelectorAll('.wizard-next, .wizard-back').forEach(btn => {
+      btn.addEventListener('click', () => showPanel(btn.dataset.goto));
+    });
+
+    function toggleBankFields(){
+      const showBankFields = paymentMethodSelect && ['EFT', 'Bank transfer'].includes(paymentMethodSelect.value);
+      if(bankPanel) bankPanel.style.display = showBankFields ? 'block' : 'none';
+    }
+
+    function createPaymentReference(){
+      const ref = 'MHSK-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+      if(paymentReferenceInput) paymentReferenceInput.value = ref;
+      return ref;
+    }
+
+    if(paymentMethodSelect){
+      paymentMethodSelect.addEventListener('change', toggleBankFields);
+      toggleBankFields();
+      createPaymentReference();
+    }
+
+    /* vehicle selection */
+    wizardForm.querySelectorAll('.vehicle-option').forEach(opt => {
+      opt.addEventListener('click', () => {
+        wizardForm.querySelectorAll('.vehicle-option').forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        selectedVehicle = {
+          name: opt.querySelector('.vehicle-name').textContent,
+          base: parseFloat(opt.dataset.rateBase),
+          km: parseFloat(opt.dataset.rateKm),
+          fee: parseFloat(opt.dataset.rateFee)
+        };
+      });
+    });
+
+    /* deterministic pseudo-distance from two location strings */
+    function pseudoDistance(a, b){
+      const str = (a.trim().toLowerCase() + '|' + b.trim().toLowerCase());
+      let hash = 0;
+      for(let i = 0; i < str.length; i++){ hash = (hash * 31 + str.charCodeAt(i)) >>> 0; }
+      return 4 + (hash % 42); // 4–45 km
+    }
+
+    document.getElementById('calc-fare-btn').addEventListener('click', () => {
+      const pickup = document.getElementById('pickup').value || 'Pickup point';
+      const dropoff = document.getElementById('dropoff').value || 'Drop-off point';
+      const dist = pseudoDistance(pickup, dropoff);
+      const days = Math.max(1, parseInt(document.getElementById('duration').value, 10) || 1);
+      const kmCost = dist * selectedVehicle.km;
+      const total = (selectedVehicle.base + kmCost + selectedVehicle.fee) * days;
+      lastDistance = dist;
+      lastDays = days;
+      lastFare = total;
+
+      document.getElementById('fare-base').textContent = 'R' + selectedVehicle.base;
+      document.getElementById('fare-distance').textContent = '~' + dist + ' km';
+      document.getElementById('fare-rate').textContent = 'R' + selectedVehicle.km + '/km';
+      document.getElementById('fare-fee').textContent = 'R' + selectedVehicle.fee;
+      document.getElementById('fare-days').textContent = days + ' day' + (days === 1 ? '' : 's');
+
+      const totalEl = document.getElementById('fare-total');
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start) / 700);
+        totalEl.textContent = 'R' + Math.round(p * total);
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+
+      document.getElementById('fare-result').classList.add('show');
+    });
+
+    /* build summary on entering step 3 */
+    wizardForm.querySelector('[data-goto="3"]').addEventListener('click', () => {
+      const pickup = document.getElementById('pickup').value || '—';
+      const dropoff = document.getElementById('dropoff').value || '—';
+      const date = document.getElementById('date').value || '—';
+      const days = Math.max(1, parseInt(document.getElementById('duration').value, 10) || 1);
+      const paymentMethod = document.getElementById('payment-method').value || 'Not selected';
+      const paymentDetails = document.getElementById('payment-details').value.trim() || 'No payment details provided';
+      const bankName = bankNameInput ? bankNameInput.value.trim() : '';
+      const accountHolder = accountHolderInput ? accountHolderInput.value.trim() : '';
+      const accountNumber = accountNumberInput ? accountNumberInput.value.trim() : '';
+      const branchCode = branchCodeInput ? branchCodeInput.value.trim() : '';
+      const bankNote = bankNoteInput ? bankNoteInput.value.trim() : '';
+      const paymentReference = paymentReferenceInput ? (paymentReferenceInput.value.trim() || createPaymentReference()) : createPaymentReference();
+      const fareText = lastFare ? ('R' + Math.round(lastFare)) : 'Not yet calculated';
+      const bankBlock = (paymentMethod === 'EFT' || paymentMethod === 'Bank transfer')
+        ? `<br><strong>Bank:</strong> ${bankName || '—'}<br><strong>Acct Holder:</strong> ${accountHolder || '—'}<br><strong>Account:</strong> ${accountNumber || '—'}<br><strong>Branch:</strong> ${branchCode || '—'}<br><strong>Ref:</strong> ${paymentReference}<br><strong>Note:</strong> ${bankNote || '—'}`
+        : '';
+      document.getElementById('trip-summary').innerHTML =
+        `<strong>Vehicle:</strong> ${selectedVehicle.name}<br>` +
+        `<strong>Pickup:</strong> ${pickup}<br>` +
+        `<strong>Drop-off:</strong> ${dropoff}<br>` +
+        `<strong>Start Date:</strong> ${date}<br>` +
+        `<strong>Days:</strong> ${days}<br>` +
+        `<strong>Payment:</strong> ${paymentMethod}<br>` +
+        `<strong>Payment Details:</strong> ${paymentDetails}${bankBlock}<br>` +
+        `<strong>Est. Fare:</strong> ${fareText}`;
+    });
+
+    wizardForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value || 'Guest';
+      const pickup = document.getElementById('pickup').value || 'pickup point';
+      const dropoff = document.getElementById('dropoff').value || 'drop-off point';
+      const date = document.getElementById('date').value || 'not set';
+      const days = Math.max(1, parseInt(document.getElementById('duration').value, 10) || 1);
+      const paymentMethod = document.getElementById('payment-method').value || 'Not selected';
+      const paymentDetails = document.getElementById('payment-details').value.trim() || 'No payment details provided';
+      const bankName = bankNameInput ? bankNameInput.value.trim() : '';
+      const accountHolder = accountHolderInput ? accountHolderInput.value.trim() : '';
+      const accountNumber = accountNumberInput ? accountNumberInput.value.trim() : '';
+      const branchCode = branchCodeInput ? branchCodeInput.value.trim() : '';
+      const bankNote = bankNoteInput ? bankNoteInput.value.trim() : '';
+      const fareText = lastFare ? ('R' + Math.round(lastFare)) : 'to be confirmed';
+      const ref = paymentReferenceInput ? (paymentReferenceInput.value.trim() || createPaymentReference()) : createPaymentReference();
+      const phone = document.getElementById('phone').value.replace(/\s+/g, '') || '';
+
+      if(paymentReferenceInput) paymentReferenceInput.value = ref;
+      document.getElementById('booking-ref').textContent = ref;
+      const bankSection = (paymentMethod === 'EFT' || paymentMethod === 'Bank transfer')
+        ? ` Bank: ${bankName || 'not supplied'}. Account holder: ${accountHolder || 'not supplied'}. Account number: ${accountNumber || 'not supplied'}. Branch code: ${branchCode || 'not supplied'}. Note: ${bankNote || 'none'}.`
+        : '';
+      const msg = `Hi MHSK, I'm ${name}. I'd like to book the ${selectedVehicle.name} from ${pickup} to ${dropoff} starting ${date} for ${days} day${days === 1 ? '' : 's'}. Payment method: ${paymentMethod}.${bankSection} Payment details: ${paymentDetails}. Estimated fare: ${fareText}. Reference: ${ref}.`;
+      document.getElementById('whatsapp-confirm').href = 'https://wa.me/27790624557?text=' + encodeURIComponent(msg);
+      const smsText = `Hi ${name}, your booking for ${selectedVehicle.name} from ${pickup} to ${dropoff} has been received. Start date: ${date}. Days: ${days}. Payment method: ${paymentMethod}. Ref: ${ref}. ${bankName ? 'Bank: ' + bankName + '.' : ''} We will confirm soon.`;
+      const smsLink = phone ? `sms:${phone}?body=${encodeURIComponent(smsText)}` : '#';
+      const smsButton = document.getElementById('sms-confirm');
+      smsButton.href = smsLink;
+      smsButton.style.display = phone ? 'block' : 'none';
+
+      // If user chose PayFast, create a payment session via backend and redirect
+      if(paymentMethod === 'PayFast'){
+        const payload = {
+          amount: lastFare ? Math.round(lastFare * 100) / 100 : 0,
+          item_name: selectedVehicle.name,
+          name_first: name.split(' ')[0] || name,
+          name_last: name.split(' ').slice(1).join(' ') || '',
+          email_address: '',
+          reference: ref,
+          base_url: window.location.origin,
+          return_url: window.location.origin + '/?payfast=return',
+          cancel_url: window.location.origin + '/?payfast=cancel',
+          notify_url: window.location.origin + '/payfast/notify'
+        };
+
+        fetch((window.PAYMENTS_BACKEND || 'http://localhost:3000') + '/payfast/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(r => r.json()).then(data => {
+          if(data && data.url){
+            window.open(data.url, '_blank');
+          } else {
+            alert('Payment gateway error — please try again.');
+          }
+        }).catch(err => {
+          console.error(err);
+          alert('Payment gateway error — check console.');
+        });
+      }
+
+      if(paymentMethod !== 'PayFast'){
+        if(phone){ window.location.href = smsLink; }
+        showPanel('success');
+      }
+    });
+
+    wizardForm.querySelector('.wizard-restart').addEventListener('click', () => {
+      wizardForm.reset();
+      lastFare = null;
+      lastDays = 1;
+      document.getElementById('fare-result').classList.remove('show');
+      document.getElementById('duration').value = '1';
+      document.getElementById('fare-days').textContent = '1 day';
+      if(paymentMethodSelect) paymentMethodSelect.value = 'Apple Pay';
+      if(bankNameInput) bankNameInput.value = '';
+      if(accountHolderInput) accountHolderInput.value = '';
+      if(accountNumberInput) accountNumberInput.value = '';
+      if(branchCodeInput) branchCodeInput.value = '';
+      if(bankNoteInput) bankNoteInput.value = '';
+      if(paymentReferenceInput) paymentReferenceInput.value = '';
+      toggleBankFields();
+      createPaymentReference();
+      wizardForm.querySelectorAll('.vehicle-option').forEach((o, i) => o.classList.toggle('selected', i === 0));
+      selectedVehicle = { name: 'Mercedes-Benz V300', base: 150, km: 18, fee: 50 };
+      showPanel(1);
+    });
+  }
+
+  /* ---------- signature route line: draws down the page, tracking scroll ---------- */
+  const svg = document.getElementById('route-svg');
+  const path = document.getElementById('route-path');
+  const progress = document.getElementById('route-progress');
+  const dot = document.getElementById('route-dot');
+
+  function buildRoute(){
+    const docHeight = document.body.scrollHeight;
+    svg.setAttribute('viewBox', `0 0 100 ${docHeight}`);
+    svg.setAttribute('width','100');
+    svg.setAttribute('height', docHeight);
+    svg.style.height = docHeight + 'px';
+
+    // gentle S-curve path down the far-left margin
+    let d = `M 6 0 `;
+    const amplitude = 4;
+    const step = 240;
+    for(let y = step; y < docHeight; y += step){
+      const x = 6 + amplitude * Math.sin(y / 420);
+      d += `S ${x} ${y - step/2}, ${x} ${y} `;
+    }
+    path.setAttribute('d', d);
+    progress.setAttribute('d', d);
+    const len = path.getTotalLength();
+    progress.style.strokeDasharray = len;
+    progress.style.strokeDashoffset = len;
+    svg.dataset.len = len;
+  }
+
+  function updateRoute(){
+    const len = parseFloat(svg.dataset.len || 0);
+    if(!len) return;
+    const scrollTop = window.scrollY;
+    const maxScroll = document.body.scrollHeight - window.innerHeight;
+    const pct = Math.min(1, Math.max(0, scrollTop / maxScroll));
+    const drawn = len * pct;
+    progress.style.strokeDashoffset = len - drawn;
+    const pt = path.getPointAtLength(drawn);
+    dot.setAttribute('cx', pt.x);
+    dot.setAttribute('cy', pt.y);
+  }
+
+  window.addEventListener('load', () => { buildRoute(); updateRoute(); });
+  window.addEventListener('resize', () => { buildRoute(); updateRoute(); });
+  window.addEventListener('scroll', updateRoute);
+</script>
+</body>
+</html>
